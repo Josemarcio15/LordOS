@@ -24,8 +24,18 @@ static const Grab flow[] = {
     { KG_META, 'h', 0, KG_TAKE },
     { KG_META | KG_ALT, 'h', 0, KG_TAKE },
     { KG_META | KG_ALT, 'd', 0, KG_TAKE },
+    { KG_META | KG_ALT, 't', 0, KG_TAKE },
     { KG_META, 0, KEY_COMMA, KG_TAKE },
     { KG_META | KG_CTRL, 0, KEY_LEFT, KG_TAKE }, { KG_META | KG_CTRL, 0, KEY_RIGHT, KG_TAKE },
+    /* Tiling: Numpad 0..9 and top row 0..9 with Meta */
+    { KG_META, 0, KEY_0, KG_TAKE }, { KG_META, 0, KEY_1, KG_TAKE }, { KG_META, 0, KEY_2, KG_TAKE },
+    { KG_META, 0, KEY_3, KG_TAKE }, { KG_META, 0, KEY_4, KG_TAKE }, { KG_META, 0, KEY_5, KG_TAKE },
+    { KG_META, 0, KEY_6, KG_TAKE }, { KG_META, 0, KEY_7, KG_TAKE }, { KG_META, 0, KEY_8, KG_TAKE },
+    { KG_META, 0, KEY_9, KG_TAKE },
+    { KG_META, 0, KEY_KP0, KG_TAKE }, { KG_META, 0, KEY_KP1, KG_TAKE }, { KG_META, 0, KEY_KP2, KG_TAKE },
+    { KG_META, 0, KEY_KP3, KG_TAKE }, { KG_META, 0, KEY_KP4, KG_TAKE }, { KG_META, 0, KEY_KP5, KG_TAKE },
+    { KG_META, 0, KEY_KP6, KG_TAKE }, { KG_META, 0, KEY_KP7, KG_TAKE }, { KG_META, 0, KEY_KP8, KG_TAKE },
+    { KG_META, 0, KEY_KP9, KG_TAKE },
 };
 
 /* Lord Flow with Settings → Keyboard's Desktops arrows on (the default): ⌃ arrows are word movement in
@@ -37,10 +47,20 @@ static const Grab flow_desktops[] = {
     { KG_META, 'h', 0, KG_TAKE },
     { KG_META | KG_ALT, 'h', 0, KG_TAKE },
     { KG_META | KG_ALT, 'd', 0, KG_TAKE },
+    { KG_META | KG_ALT, 't', 0, KG_TAKE },
     { KG_META, 0, KEY_COMMA, KG_TAKE },
     { KG_META | KG_CTRL, 0, KEY_LEFT, KG_TAKE }, { KG_META | KG_CTRL, 0, KEY_RIGHT, KG_TAKE },
     { KG_CTRL, 0, KEY_LEFT, KG_TAKE }, { KG_CTRL, 0, KEY_RIGHT, KG_TAKE },
     { KG_CTRL, 0, KEY_UP, KG_TAKE }, { KG_CTRL, 0, KEY_DOWN, KG_TAKE },
+    /* Tiling: Numpad 0..9 and top row 0..9 with Meta */
+    { KG_META, 0, KEY_0, KG_TAKE }, { KG_META, 0, KEY_1, KG_TAKE }, { KG_META, 0, KEY_2, KG_TAKE },
+    { KG_META, 0, KEY_3, KG_TAKE }, { KG_META, 0, KEY_4, KG_TAKE }, { KG_META, 0, KEY_5, KG_TAKE },
+    { KG_META, 0, KEY_6, KG_TAKE }, { KG_META, 0, KEY_7, KG_TAKE }, { KG_META, 0, KEY_8, KG_TAKE },
+    { KG_META, 0, KEY_9, KG_TAKE },
+    { KG_META, 0, KEY_KP0, KG_TAKE }, { KG_META, 0, KEY_KP1, KG_TAKE }, { KG_META, 0, KEY_KP2, KG_TAKE },
+    { KG_META, 0, KEY_KP3, KG_TAKE }, { KG_META, 0, KEY_KP4, KG_TAKE }, { KG_META, 0, KEY_KP5, KG_TAKE },
+    { KG_META, 0, KEY_KP6, KG_TAKE }, { KG_META, 0, KEY_KP7, KG_TAKE }, { KG_META, 0, KEY_KP8, KG_TAKE },
+    { KG_META, 0, KEY_KP9, KG_TAKE },
 };
 
 static const Grab classic[] = {
@@ -48,6 +68,7 @@ static const Grab classic[] = {
     { KG_ALT | KG_SHIFT, 0, KEY_TAB, KG_HOLD },
     { KG_ALT, 0, KEY_F4, KG_TAKE },
     { KG_CTRL | KG_SHIFT, 0, KEY_ESC, KG_TAKE },
+    { KG_META | KG_ALT, 't', 0, KG_TAKE },
     { KG_META, 'a', 0, KG_TAKE },
     { KG_META, 'n', 0, KG_TAKE },
     { KG_META, 'd', 0, KG_TAKE },
@@ -57,9 +78,14 @@ static const Grab classic[] = {
     { KG_META | KG_SHIFT, 's', 0, KG_TAKE },
     { KG_META, 0, KEY_LEFT, KG_TAKE }, { KG_META, 0, KEY_RIGHT, KG_TAKE },
     { KG_META, 0, KEY_UP, KG_TAKE }, { KG_META, 0, KEY_DOWN, KG_TAKE },
-    { KG_META, 0, KEY_1, KG_TAKE }, { KG_META, 0, KEY_2, KG_TAKE }, { KG_META, 0, KEY_3, KG_TAKE },
-    { KG_META, 0, KEY_4, KG_TAKE }, { KG_META, 0, KEY_5, KG_TAKE }, { KG_META, 0, KEY_6, KG_TAKE },
-    { KG_META, 0, KEY_7, KG_TAKE }, { KG_META, 0, KEY_8, KG_TAKE }, { KG_META, 0, KEY_9, KG_TAKE },
+    { KG_META, 0, KEY_0, KG_TAKE }, { KG_META, 0, KEY_1, KG_TAKE }, { KG_META, 0, KEY_2, KG_TAKE },
+    { KG_META, 0, KEY_3, KG_TAKE }, { KG_META, 0, KEY_4, KG_TAKE }, { KG_META, 0, KEY_5, KG_TAKE },
+    { KG_META, 0, KEY_6, KG_TAKE }, { KG_META, 0, KEY_7, KG_TAKE }, { KG_META, 0, KEY_8, KG_TAKE },
+    { KG_META, 0, KEY_9, KG_TAKE },
+    { KG_META, 0, KEY_KP0, KG_TAKE }, { KG_META, 0, KEY_KP1, KG_TAKE }, { KG_META, 0, KEY_KP2, KG_TAKE },
+    { KG_META, 0, KEY_KP3, KG_TAKE }, { KG_META, 0, KEY_KP4, KG_TAKE }, { KG_META, 0, KEY_KP5, KG_TAKE },
+    { KG_META, 0, KEY_KP6, KG_TAKE }, { KG_META, 0, KEY_KP7, KG_TAKE }, { KG_META, 0, KEY_KP8, KG_TAKE },
+    { KG_META, 0, KEY_KP9, KG_TAKE },
     { KG_META | KG_CTRL, 'd', 0, KG_TAKE }, { KG_META | KG_CTRL, 0, KEY_F4, KG_TAKE },
     { KG_META | KG_CTRL, 0, KEY_LEFT, KG_TAKE }, { KG_META | KG_CTRL, 0, KEY_RIGHT, KG_TAKE },
 };
@@ -68,28 +94,40 @@ static const Grab *table;
 static size_t count;
 static int remaps;
 /* Which modifier holds the app switcher, from Settings → Keyboard: a profile's "+tab-meta", "+tab-alt" or
- * "+tab-both". No suffix: what the table says. */
+ * "+tab-both". No suffix: what the table says. "+tile-<letters>": active custom letter zones (a..z). */
 static int tab_set, tab_meta, tab_alt;
+static unsigned tile_letters;
 
 int keygrab_set(const char *name) {
     if (!name) return 0;
-    char profile[32];
     const char *plus = strchr(name, '+');
     size_t len = plus ? (size_t)(plus - name) : strlen(name);
-    if (len >= sizeof profile) return 0;
+    if (len >= 32) return 0;
+    char profile[32];
     memcpy(profile, name, len);
     profile[len] = 0;
-    int set = 0, meta = 0, alt = 0;
-    if (plus) {
-        set = 1;
-        if (!strcmp(plus, "+tab-meta")) meta = 1;
-        else if (!strcmp(plus, "+tab-alt")) alt = 1;
-        else if (!strcmp(plus, "+tab-both")) meta = alt = 1;
-        else return 0;
-    }
     if (strcmp(profile, "flow") && strcmp(profile, "flow-desktops") && strcmp(profile, "classic") && profile[0]) return 0;
+    int set = 0, meta = 0, alt = 0;
+    unsigned tiles = 0;
+    const char *p = plus;
+    while (p && *p == '+') {
+        p++;
+        const char *next = strchr(p, '+');
+        size_t slen = next ? (size_t)(next - p) : strlen(p);
+        if (slen == 8 && !memcmp(p, "tab-meta", 8)) { set = 1; meta = 1; alt = 0; }
+        else if (slen == 7 && !memcmp(p, "tab-alt", 7)) { set = 1; meta = 0; alt = 1; }
+        else if (slen == 8 && !memcmp(p, "tab-both", 8)) { set = 1; meta = 1; alt = 1; }
+        else if (slen >= 5 && !memcmp(p, "tile-", 5)) {
+            for (size_t i = 5; i < slen; i++) {
+                if (p[i] < 'a' || p[i] > 'z') return 0;
+                tiles |= 1u << (p[i] - 'a');
+            }
+        } else return 0;
+        p = next;
+    }
     tab_set = set; tab_meta = meta; tab_alt = alt;
-    if (!profile[0]) { table = NULL; count = 0; remaps = 0; tab_set = 0; return 1; }
+    tile_letters = tiles;
+    if (!profile[0]) { table = NULL; count = 0; remaps = 0; return 1; }
     if (!strcmp(profile, "flow")) { table = flow; count = sizeof flow / sizeof flow[0]; remaps = 1; return 1; }
     if (!strcmp(profile, "flow-desktops")) { table = flow_desktops; count = sizeof flow_desktops / sizeof flow_desktops[0]; remaps = 1; return 1; }
     if (!strcmp(profile, "classic")) { table = classic; count = sizeof classic / sizeof classic[0]; remaps = 0; return 1; }
@@ -119,6 +157,7 @@ int keygrab_match(int code, char letter, unsigned mods) {
         if (m == KG_ALT) return tab_alt ? KG_HOLD : KG_PASS;
     }
     if (tab_set && tab_meta && table == classic && letter == 'w' && mods == KG_META) return KG_TAKE;   /* the Overview moves here */
+    if (mods == KG_META && letter >= 'a' && letter <= 'z' && (tile_letters & (1u << (letter - 'a')))) return KG_TAKE;
     for (size_t i = 0; i < count; i++) {
         const Grab *g = &table[i];
         if (g->mods != mods) continue;

@@ -43,6 +43,11 @@ int main(void) {
     CHECK(keygrab_match(KEY_TAB, 0, KG_ALT) == KG_HOLD);
     CHECK(keygrab_match(KEY_TAB, 0, KG_ALT | KG_SHIFT) == KG_HOLD);
     CHECK(keygrab_match(KEY_TAB, 0, KG_META) == KG_PASS);
+    CHECK(keygrab_set("flow+tab-alt+tile-cz"));
+    CHECK(keygrab_match(KEY_C, 'c', KG_META) == KG_TAKE);
+    CHECK(keygrab_match(KEY_Z, 'z', KG_META) == KG_TAKE);
+    CHECK(keygrab_match(KEY_V, 'v', KG_META) == KG_PASS);
+    CHECK(!keygrab_set("flow+tile-1"));
     CHECK(keygrab_set("classic+tab-both"));
     CHECK(keygrab_match(KEY_TAB, 0, KG_META) == KG_HOLD);
     CHECK(keygrab_match(KEY_TAB, 0, KG_ALT) == KG_HOLD);
@@ -69,7 +74,7 @@ int main(void) {
     CHECK(keygrab_match(KEY_S, 's', KG_META | KG_SHIFT) == KG_TAKE);
     CHECK(keygrab_match(KEY_S, 's', KG_META) == KG_PASS);
     CHECK(keygrab_match(KEY_5, 0, KG_META) == KG_TAKE);
-    CHECK(keygrab_match(KEY_0, 0, KG_META) == KG_PASS);
+    CHECK(keygrab_match(KEY_0, 0, KG_META) == KG_TAKE);
     CHECK(keygrab_match(KEY_Q, 'q', KG_CTRL) == KG_PASS);                  /* Ctrl+Q is never global */
     CHECK(!keygrab_is_remap('c', KG_META));                                /* no ❖ → Ctrl here */
 

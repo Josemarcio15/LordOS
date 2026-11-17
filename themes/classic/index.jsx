@@ -18,6 +18,7 @@ import {
   useShortcuts, runShortcut, AppSwitcher, openSwitcher, switcherKeys, switcherGrabs, switcherHold, toggleShowDesktop, spotlight, launchApp, dockActivate,
   classicDesktopKeys, desktopSwipe, DesktopHud, OverviewBackdrop, OverviewChrome, openOverview, closeOverview, toggleOverview, overview, LevelHud,
   menuBarPrefs, menuBarEveryDisplay, barDisplays, pointerDisplay, keepWindowsInWorkAreas,
+  tilingShortcuts, TilingEditorOverlay,
 } from '@lordos/sdk';
 import { apps } from '@lordos/apps';
 import { useEffect, useRef, useState, Fragment } from 'react';
@@ -94,8 +95,10 @@ const openSettings = () => launchApp('settings');
 const openMonitor = () => launchApp('monitor');
 const openSearch = () => spotlight.open();
 const captureArea = () => runShortcut('capture.area');
+const KP_DIGITS = { 79: 0, 80: 1, 81: 2, 75: 3, 76: 4, 77: 5, 71: 6, 72: 7, 73: 8 };
 function openTaskbarItem(e) {
-  const entry = taskbarEntries()[e.code - 2];
+  const idx = e.code >= 2 && e.code <= 10 ? e.code - 2 : KP_DIGITS[e.code] ?? -1;
+  const entry = idx >= 0 ? taskbarEntries()[idx] : null;
   if (entry) dockActivate(entry);
 }
 const SNAP_DIRS = { 103: 'up', 105: 'left', 106: 'right', 108: 'down' };     // physical sides, also in right-to-left languages
@@ -104,6 +107,7 @@ const classicTable = (ui) => {
   const snapFront = (e) => { const f = ui.current.focused; if (f) wm.snapKey(f, SNAP_DIRS[e.code]); };
   const closeFront = () => { const f = ui.current.focused; if (f) wm.close(f); };
   return [
+    ...tilingShortcuts(),
     { id: 'start', keys: [], show: ['❖'], run: () => {}, label: 'shell.shortcuts.startMenu', group: 'system' },
     { id: 'searchRun', keys: ['Meta+R'], run: openSearch, label: 'shell.shortcuts.search', group: 'system' },
     { id: 'quick', keys: ['Meta+A'], run: () => ui.current.toggle('quick'), label: 'shell.shortcuts.quickSettings', group: 'system' },
@@ -237,6 +241,7 @@ function App() {
         </Layer>
         {/* Restart…, Shut Down… (sdk/power.jsx) */}
         <Layer name="modal"><PowerDialog /></Layer>
+        <Layer name="modal"><TilingEditorOverlay /></Layer>
         <AppSwitcher />
         <OverviewChrome />
         <DesktopHud />

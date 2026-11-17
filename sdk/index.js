@@ -362,3 +362,5 @@ export { lordosWallpapers, userWallpaperName, wallpaperSrc, wallpaperThumb, find
 export { appGroup, appMenuItems, runningApps, forceQuit, recentItems, storeUpdates, hideApp, hideOthers, toggleShowDesktop, appSettingsItem, webHelpItems, webAppearanceItem, webUserAgentItem } from './appcontrol.js';
 export { windowMenuItems, moveResizeItems } from './windowmenu.js';
 export { setDesktopCount } from './desktops.js';
+export { tilingShortcuts } from './tiling.js';
+export { TilingEditorOverlay } from './tilingui.jsx';

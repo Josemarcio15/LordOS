@@ -427,7 +427,7 @@ export const wm = {
     const w = windows.get().find((x) => x.id === id);
     const d = screen.displays.find((x) => x.id === displayId);
     if (!w || !d) return;
-    if (w.snapped) { snapTo(id, w.snapped, d); return; }
+    if (w.snapped && w.snapped !== 'tile') { snapTo(id, w.snapped, d); return; }
     const from = workAreaOf(displayFor(w)), to = workAreaOf(d);
     const ww = Math.min(w.w, to.w), hh = Math.min(w.h, to.h);
     const fx = from.w > w.w ? (w.x - from.x) / (from.w - w.w) : 0, fy = from.h > w.h ? (w.y - from.y) / (from.h - w.h) : 0;
@@ -457,6 +457,28 @@ export const wm = {
   move: (id, x, y) => patch(id, { x: Math.round(x), y: Math.round(Math.max(workAreaOf(displayAt(x, y)).y, y)), maximized: false, snapped: null, restore: null, oskFrame: null }),
   resize: (id, w, h) => patch(id, { w: Math.round(w), h: Math.round(h) }),
   setFrame: (id, f) => patch(id, { ...f, maximized: false, snapped: null, restore: null, oskFrame: null }),
+  // Tile window `id` into `rectFn(area)` on its current display, preserving `restore` size and respecting `minSize`.
+  tile(id, rectFn) {
+    windows.set((ws) => ws.map((w) => {
+      if (w.id !== id) return w;
+      const restore = w.snapped ? w.restore : { x: w.x, y: w.y, w: w.w, h: w.h };
+      const a = areaOfWindow(w);
+      const r = rectFn(a);
+      if (!r) return w;
+      const [minW, minH] = registry.get(w.app)?.minSize || [160, 100];
+      return {
+        ...w,
+        ...r,
+        w: Math.max(r.w, Math.min(minW, a.w)),
+        h: Math.max(r.h, Math.min(minH, a.h)),
+        maximized: false,
+        minimized: false,
+        snapped: 'tile',
+        restore,
+        oskFrame: null,
+      };
+    }));
+  },
   // The on-screen keyboard moves the window with the field out of its way, and puts it back as it was
   // (sdk/osk.js). A window the person moves meanwhile stays where they left it.
   liftForKeyboard(id, f) {

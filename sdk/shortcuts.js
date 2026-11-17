@@ -44,6 +44,7 @@ const MOD_BITS = { Shift: 1, Alt: 2, Ctrl: 4, Meta: 8 };
 const NAMED = {
   1: 'Escape', 15: 'Tab', 41: '`', 51: ',', 52: '.', 57: 'Space', 62: 'F4', 68: 'F10', 87: 'F11', 88: 'F12', 99: 'PrintScreen',
   103: 'ArrowUp', 105: 'ArrowLeft', 106: 'ArrowRight', 108: 'ArrowDown',
+  71: '7', 72: '8', 73: '9', 75: '4', 76: '5', 77: '6', 79: '1', 80: '2', 81: '3', 82: '0',
   163: 'MediaNext', 164: 'MediaPlayPause', 165: 'MediaPrev', 166: 'MediaStop', 200: 'MediaPlay', 201: 'MediaPause',
   113: 'VolumeMute', 114: 'VolumeDown', 115: 'VolumeUp', 224: 'BrightnessDown', 225: 'BrightnessUp', 229: 'KeyLightDown', 230: 'KeyLightUp',
 };
@@ -137,8 +138,24 @@ let themeTable = [];
 let added = [];
 let onSuperTap = null;
 let lookup = null;            // 'mods:key' → entries, the first that applies wins
+let baseGrabName = '';
+let extraGrabSuffix = '';
 // changes when the active shortcuts do: Settings → Keyboard redraws
 export const shortcutsRev = createStore(0);
+
+function applyGrabs() {
+  if (typeof lord !== 'undefined' && lord.wayland) {
+    const full = baseGrabName ? `${baseGrabName}${extraGrabSuffix}` : '';
+    lord.wayland.grabKeys(full);
+  }
+}
+export function setExtraGrabSuffix(suffix) {
+  const next = suffix || '';
+  if (extraGrabSuffix !== next) {
+    extraGrabSuffix = next;
+    applyGrabs();
+  }
+}
 
 function changed() { lookup = null; shortcutsRev.set((v) => v + 1); }
 function index() {
@@ -160,7 +177,29 @@ export function shortcutTaken(combo) {
 }
 export function shortcutReserved(combo) {
   lookup = lookup || index();
-  return (lookup.get(parseCombo(combo)) || []).length > 0;
+  return (lookup.get(parseCombo(combo)) || []).some((e) => !String(e.id || '').startsWith('tileZone_') || !e.when || e.when());
+}
+const FLOW_REMAP_LABELS = {
+  c: 'Copy (App)', v: 'Paste (App)', x: 'Cut (App)', a: 'Select All (App)',
+  z: 'Undo (App)', f: 'Find (App)', t: 'New Tab (App)', w: 'Close Tab/Window (App)',
+  n: 'New (App)', l: 'Address Bar / Lock', r: 'Reload (App)',
+  p: 'Print (App)', s: 'Save (App)',
+};
+
+// Returns the first non-tiling shell or base entry that uses `combo`, or null if free.
+export function systemShortcutConflict(combo) {
+  lookup = lookup || index();
+  const k = parseCombo(combo);
+  const entries = (lookup.get(k) || []).filter((e) => !String(e.id || '').startsWith('tileZone_'));
+  if (entries.length) {
+    const e = entries[0];
+    return { id: e.id, label: e.label ? t(e.label) : e.id };
+  }
+  const [mods, key] = k.split(':');
+  if (appsPaste && Number(mods) === MOD_BITS.Meta && FLOW_REMAP_LABELS[key]) {
+    return { id: `remap_${key}`, label: FLOW_REMAP_LABELS[key] };
+  }
+  return null;
 }
 
 // A field recording a new combination (an app's global shortcut) gets every press that is not a modifier, and
@@ -226,7 +265,10 @@ export function resetShortcuts() {
   setKeyFilter(filter);
   changed();
 }
-function setGrabs(name) { if (typeof lord.wayland !== 'undefined') lord.wayland.grabKeys(name); }
+function setGrabs(name) {
+  baseGrabName = name || '';
+  applyGrabs();
+}
 
 // A theme's shortcuts. The table is read when the grabs change: `run` should be stable or go through a ref.
 export function useShortcuts({ grabs = '', table = [], onSuperTap: tap = null, appsPaste: paste = false }) {
